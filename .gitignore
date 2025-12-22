@@ -1,1 +1,2 @@
 server-cert/**/privkyey.pem
+server-cert/ingress.cloudnative.computer/privkey.pem

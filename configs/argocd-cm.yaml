@@ -1,0 +1,16 @@
+apiVersion: v1
+data:
+  oidc.config: |
+    name: Azure
+    issuer: https://login.microsoftonline.com/2f88d75e-5ed4-41c4-9556-e627fd1ee262/v2.0
+    clientID: cf780818-c97f-4717-9a02-af4dee37ae09
+    azure:
+      useWorkloadIdentity: true
+    requestedIDTokenClaims:
+      groups:
+        essential: true
+        value: "ApplicationGroup"
+    requestedScopes:
+      - openid
+      - profile
+      - email

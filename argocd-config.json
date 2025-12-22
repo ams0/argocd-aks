@@ -1,0 +1,12 @@
+{
+  "deployWithHighAvailability": false,
+  "namespaceInstall": false,
+  "config-maps": {
+    "argocd-rbac-cm": {
+      "data": {
+        "application.namespaces": "argocd,default,apim",
+        "server.insecure": "true"
+    }
+  }
+ }
+}
