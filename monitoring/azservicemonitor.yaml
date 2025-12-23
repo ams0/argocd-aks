@@ -1,0 +1,42 @@
+apiVersion: azmonitoring.coreos.com/v1
+kind: ServiceMonitor
+
+# Can be deployed in any namespace
+metadata:
+  name: argocd-server-metrics
+  namespace: argocd
+spec:
+  labelLimit: 63
+  labelNameLengthLimit: 511
+  labelValueLengthLimit: 1023
+
+  # The selector filters endpoints by service labels.
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: argocd-server-metrics
+
+  # Multiple endpoints can be specified. Port requires a named port.
+  endpoints:
+  - port: metrics
+
+---
+apiVersion: azmonitoring.coreos.com/v1
+kind: ServiceMonitor
+
+# Can be deployed in any namespace
+metadata:
+  name: argocd-metrics
+  namespace: argocd
+spec:
+  labelLimit: 63
+  labelNameLengthLimit: 511
+  labelValueLengthLimit: 1023
+
+  # The selector filters endpoints by service labels.
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: argocd-metrics
+
+  # Multiple endpoints can be specified. Port requires a named port.
+  endpoints:
+  - port: metrics
